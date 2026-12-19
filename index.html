@@ -1181,12 +1181,71 @@ body {
 :root[data-theme="light"] .achievement-org { color:#625b55; }
 :root[data-theme="light"] .section p,:root[data-theme="light"] .section-wide > p { color:#4a5360!important; }
 :root[data-theme="light"] .exp-company,:root[data-theme="light"] .exp-points { color:#4a5360; }
-:root[data-theme="light"] .hero-statement::first-line { color:#1c1814; -webkit-text-fill-color:#1c1814; }
 :root[data-theme="light"] .btn-primary { background:var(--amber-button); border-color:var(--amber-button); color:#1c1814; }
 :root[data-theme="light"] .btn-primary:hover { background:var(--amber-light); border-color:var(--amber-light); color:#1c1814; }
 :root[data-theme="dark"] .btn-primary { background:var(--amber-button); border-color:var(--amber-button); color:#1c1814; }
 :root[data-theme="dark"] .btn-primary:hover { background:var(--amber-light); border-color:var(--amber-light); color:#1c1814; }
 :root[data-theme="light"] .contact-btn.primary:hover { background:#f59e0b; border-color:#f59e0b; color:#1c1814; }
+
+.hero-art { position:absolute; z-index:0; top:2%; left:50%; width:112%; height:75%; object-fit:contain; pointer-events:none; filter:drop-shadow(0 22px 32px rgba(46,38,28,.12)); animation:hero-art-drift 13s ease-in-out infinite alternate; will-change:transform; }
+.scene-overline,.scene-node { z-index:2; }
+@keyframes hero-art-drift { from { transform:translate(-50%,0) rotate(-1deg) scale(.99); } to { transform:translate(-50%,-10px) rotate(1deg) scale(1.015); } }
+.media-placeholder { display:block; padding:1rem 1rem 4.5rem; }
+.media-art { position:relative; z-index:1; display:block; width:min(100%,1050px); height:380px; margin:0 auto; object-fit:contain; filter:drop-shadow(0 22px 34px rgba(46,38,28,.14)); animation:media-art-drift 16s ease-in-out infinite alternate; }
+.media-placeholder-label { position:absolute; z-index:2; bottom:1.2rem; left:50%; transform:translateX(-50%); white-space:nowrap; padding:.55rem .9rem; border-radius:999px; background:rgba(249,247,244,.82); }
+.media-orbit { opacity:.32; }
+@keyframes media-art-drift { from { transform:translateY(2px) rotate(-.4deg); } to { transform:translateY(-8px) rotate(.4deg); } }
+:root[data-theme="dark"] .hero-art,:root[data-theme="dark"] .media-art { filter:drop-shadow(0 24px 40px rgba(0,0,0,.34)); }
+:root[data-theme="dark"] .media-placeholder-label { background:rgba(12,14,20,.82); }
+:root[data-theme="light"] .media-placeholder-label { color:#4a4540; background:rgba(249,247,244,.9); }
+@media (max-width:640px) {
+  .hero-art { top:3%; width:105%; height:68%; }
+  .media-placeholder { min-height:300px; padding:1rem .5rem 4.25rem; }
+  .media-art { height:220px; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-art,.media-art { animation:none!important; } }
+
+.skill-orbit { position:absolute; z-index:3; inset:7% 0 20%; list-style:none; margin:0; padding:0; pointer-events:none; transform-style:preserve-3d; }
+.skill-orbit__card { position:absolute; display:grid; place-items:center; width:190px; min-height:60px; padding:.75rem 1rem; border:1px solid rgba(154,77,0,.3); border-radius:14px; background:rgba(249,247,244,.92); color:#9a4d00; box-shadow:0 16px 44px rgba(46,38,28,.15),inset 0 1px rgba(255,255,255,.75); backdrop-filter:blur(14px); text-align:center; text-transform:uppercase; font:600 .59rem/1.4 'JetBrains Mono',monospace; letter-spacing:.08em; transform:perspective(900px) rotateX(7deg) rotateY(-10deg) translateZ(18px); animation:skill-card-float 5.5s ease-in-out infinite alternate; }
+.skill-orbit__card--ai { top:34%; left:17%; }
+.skill-orbit__card--api { top:34%; right:4%; color:#08766e; border-color:rgba(8,118,110,.32); animation-delay:-1.4s; }
+.skill-orbit__card--strategy { bottom:28%; left:10%; color:#6d28d9; border-color:rgba(109,40,217,.3); animation-delay:-2.8s; }
+.skill-orbit__card--tooling { right:8%; bottom:28%; color:#334155; border-color:rgba(51,65,85,.28); animation-delay:-4.1s; }
+@keyframes skill-card-float { from { translate:0 7px; rotate:-1deg; } to { translate:0 -7px; rotate:1deg; } }
+:root[data-theme="dark"] .skill-orbit__card { background:rgba(30,35,48,.92); color:#f5bd58; border-color:rgba(245,158,11,.34); box-shadow:0 16px 44px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.12); }
+:root[data-theme="dark"] .skill-orbit__card--api { color:#5ee1d0; border-color:rgba(20,184,166,.4); }
+:root[data-theme="dark"] .skill-orbit__card--strategy { color:#c4b5fd; border-color:rgba(167,139,250,.4); }
+:root[data-theme="dark"] .skill-orbit__card--tooling { color:#cbd5e1; border-color:rgba(203,213,225,.34); }
+@media (max-width:640px) {
+  .skill-orbit { inset:0 0 24%; }
+  .skill-orbit__card { width:148px; min-height:48px; padding:.5rem .55rem; font-size:.48rem; letter-spacing:.025em; }
+  .skill-orbit__card--ai { top:32%; left:3%; }
+  .skill-orbit__card--api { top:32%; right:0; }
+  .skill-orbit__card--strategy { bottom:27%; left:0; }
+  .skill-orbit__card--tooling { right:0; bottom:27%; }
+}
+@media (prefers-reduced-motion: reduce) { .skill-orbit__card { animation:none!important; } }
+
+/* Keep the identity colours moving in both themes, with theme-specific contrast. */
+:root { --identity-gradient:linear-gradient(110deg,#211d19 0%,#8a4300 24%,#08766e 50%,#6d28d9 76%,#211d19 100%); }
+:root[data-theme="dark"] { --identity-gradient:linear-gradient(110deg,#f4eee6 0%,#ffc45c 24%,#65d9cb 50%,#cbbcff 76%,#f4eee6 100%); }
+.hero h1,.hero-statement,.hero-statement span,.hero-role .role-label,.hero-proof-kicker,.nav-brand span {
+  background-image:var(--identity-gradient);
+  background-size:300% 100%;
+  background-position:0% 50%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent!important;
+  animation:identity-spectrum 12s linear infinite;
+}
+.hero h1 { animation:fadeup .6s var(--ease) .15s both,identity-spectrum 12s linear .6s infinite; }
+.hero-role .role-label { display:inline-block; }
+.nav-brand span { display:inline-block; }
+@keyframes identity-spectrum { to { background-position:100% 50%; } }
+@media (prefers-reduced-motion:reduce) {
+  .hero h1,.hero-statement,.hero-statement span,.hero-role .role-label,.hero-proof-kicker,.nav-brand span { animation:none!important; }
+}
 </style>
 </head>
 <body>
@@ -1275,12 +1334,16 @@ body {
     </div>
   </div>
 
-  <aside class="hero-proof" aria-label="Animated documentation systems and career highlights">
+  <aside class="hero-proof" aria-label="Animated 3D illustration of core professional skills and career highlights">
     <canvas class="system-canvas" id="system-canvas" aria-hidden="true"></canvas>
-    <div class="scene-overline">How I build</div>
-    <div class="scene-node scene-node--source">IDEAS</div>
-    <div class="scene-node scene-node--system">SYSTEMS</div>
-    <div class="scene-node scene-node--impact">IMPACT</div>
+    <img class="hero-art" src="./assets/hero-documentation-system.webp" alt="" aria-hidden="true" width="1568" height="1003" fetchpriority="high" decoding="async">
+    <div class="scene-overline">Skills in motion</div>
+    <ul class="skill-orbit" aria-label="Core skill areas">
+      <li class="skill-orbit__card skill-orbit__card--ai">AI &amp; automation</li>
+      <li class="skill-orbit__card skill-orbit__card--api">API &amp; developer docs</li>
+      <li class="skill-orbit__card skill-orbit__card--strategy">Documentation strategy</li>
+      <li class="skill-orbit__card skill-orbit__card--tooling">Tooling &amp; platforms</li>
+    </ul>
     <div class="hero-proof-kicker">Ideas turned into systems</div>
     <div class="proof-list">
       <div class="proof-item">
@@ -1775,7 +1838,7 @@ body {
   <div class="section-label">Watch · Listen · Read</div>
   <h2>Ideas, work, and research in progress</h2>
   <p style="color:var(--text-2);font-size:0.95rem;max-width:680px">A growing library of conversations, walkthroughs, and research notes on documentation engineering and the systems behind useful docs.</p>
-  <div class="media-placeholder"><span class="media-orbit" aria-hidden="true"></span><span class="media-placeholder-label">Videos and podcasts coming soon</span></div>
+  <div class="media-placeholder"><img class="media-art" src="./assets/research-media.webp" alt="" aria-hidden="true" width="1586" height="992" loading="lazy" decoding="async"><span class="media-placeholder-label">Videos and podcasts coming soon</span></div>
 </section>
 <div class="divider"><hr></div>
 <!-- ═══ EXPERIENCE ═══ -->
