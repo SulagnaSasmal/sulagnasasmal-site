@@ -1,6 +1,6 @@
 # Visual QA
 
-The desktop and mobile captures show the homepage before and after the redesign. Mobile uses a 390 px viewport with no horizontal overflow. Desktop uses a 1440 px viewport. The redesigned page opens in dark mode and also supports light mode.
+The desktop and mobile captures show the homepage before and after the redesign. Mobile uses a 390 px viewport with no horizontal overflow. Desktop uses a 1440 px viewport. The redesigned page opens in light mode, matching the original palette, and also supports dark mode. The animated system graphic remains active in both themes.
 
 | View | Before | After |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ Local static preview, Chrome 158, 2026-12-19. Separate mobile and desktop runs.
 
 | Form factor | Performance | Accessibility |
 | --- | ---: | ---: |
-| Mobile emulation | 84 | 100 |
-| Desktop | 90 | 100 |
+| Mobile emulation | 91 | 100 |
+| Desktop | 100 | 100 |
 
-Accessibility reaches the 95 target. Performance is below the 95 target in local Lighthouse runs. Reduced motion is supported, and mobile document width matches the 390 px viewport.
+Accessibility reaches the 95 target. Desktop performance reaches 100; mobile performance is 91, below the 95 target. Reduced motion is supported, and mobile document width matches the 390 px viewport.

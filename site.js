@@ -255,6 +255,10 @@ function countUp(el) {
       return { x: width * 0.52 + x * scale * perspective, y: height * 0.47 + y * scale * perspective, z: z, p: perspective };
     });
 
+    var darkTheme = document.documentElement.getAttribute('data-theme') === 'dark';
+    var lineColor = darkTheme ? '20,184,166' : '13,148,136';
+    var accent = darkTheme ? '245,158,11' : '217,119,6';
+    var secondary = darkTheme ? '20,184,166' : '13,148,136';
     context.save();
     context.globalCompositeOperation = 'lighter';
     for (var j = 0; j < projected.length; j++) {
@@ -270,7 +274,7 @@ function countUp(el) {
         context.beginPath();
         context.moveTo(a.x, a.y);
         context.lineTo(b.x, b.y);
-        context.strokeStyle = 'rgba(119, 209, 205, ' + alpha + ')';
+        context.strokeStyle = 'rgba(' + lineColor + ', ' + alpha + ')';
         context.lineWidth = 0.7;
         context.stroke();
       });
@@ -282,15 +286,15 @@ function countUp(el) {
       var r = (0.8 + pulse * 1.15) * front;
       context.beginPath();
       context.arc(point.x, point.y, r, 0, Math.PI * 2);
-      context.fillStyle = index % 9 === 0 ? 'rgba(212,255,98,' + (0.35 + front * 0.55) + ')' : 'rgba(133,222,222,' + (0.18 + front * 0.54) + ')';
+      context.fillStyle = index % 9 === 0 ? 'rgba(' + accent + ',' + (0.35 + front * 0.55) + ')' : 'rgba(' + secondary + ',' + (0.18 + front * 0.54) + ')';
       context.fill();
     });
     context.restore();
 
     var glow = context.createRadialGradient(width * 0.52, height * 0.47, 2, width * 0.52, height * 0.47, scale * 0.8);
-    glow.addColorStop(0, 'rgba(161, 126, 240, 0.12)');
-    glow.addColorStop(0.48, 'rgba(86, 213, 205, 0.035)');
-    glow.addColorStop(1, 'rgba(7, 9, 14, 0)');
+    glow.addColorStop(0, 'rgba(167, 139, 250, 0.12)');
+    glow.addColorStop(0.48, 'rgba(20, 184, 166, 0.035)');
+    glow.addColorStop(1, 'rgba(12, 14, 20, 0)');
     context.fillStyle = glow;
     context.fillRect(0, 0, width, height);
     if (!reducedMotion) frame = requestAnimationFrame(draw);
