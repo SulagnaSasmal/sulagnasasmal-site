@@ -1,6 +1,6 @@
 # Visual QA
 
-The desktop and mobile captures show the homepage before and after the redesign. Mobile uses a 390 px viewport with no horizontal overflow. Desktop uses a 1440 px viewport. The page opens in light mode, keeps the warm palette, and supports dark mode. The four core skill groups sit around the generated documentation system illustration. The name, main headline and role labels animate through a contrast-safe colour gradient in both themes. Reduced motion is supported.
+The desktop and mobile hero captures show the warm palette and generated documentation system illustration. They predate the latest floating skill cards and identity colour animation, so use the Vercel preview to review those details. Mobile uses a 390 px viewport with no horizontal overflow. Desktop uses a 1440 px viewport. The page opens in light mode and supports dark mode. Reduced motion is supported.
 
 | View | Before | After |
 | --- | --- | --- |
