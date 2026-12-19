@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -986,7 +986,200 @@ body {
   .metrics-inner { grid-template-columns: repeat(2, 1fr); padding: 1rem; }
   .section, .section-wide { padding: 1.25rem 1.5rem; }
 }
-</style>
+:root[data-theme="dark"] {
+  --bg: #07090e;
+  --bg-card: #10141c;
+  --bg-hover: #171c27;
+  --bg-tag: #171d27;
+  --border: #252d3a;
+  --border-dark: #3a4658;
+  --text: #f4f1e9;
+  --text-2: #b9c1ce;
+  --text-3: #8793a7;
+  --text-4: #8793a7;
+  --amber: #d4ff62;
+  --amber-light: #e2ff94;
+  --amber-bg: rgba(212,255,98,.09);
+  --amber-border: rgba(212,255,98,.28);
+  --teal: #62e5d4;
+  --teal-bg: rgba(98,229,212,.09);
+  --purple: #c1a7ff;
+  --purple-bg: rgba(193,167,255,.09);
+  --blue: #8cbaff;
+  --blue-bg: rgba(140,186,255,.09);
+  --green: #8cdb8e;
+  --green-bg: rgba(140,219,142,.09);
+}
+
+.nav { background: rgba(7,9,14,.82); border-bottom-color: rgba(255,255,255,.08); }
+.nav-inner { max-width: 1440px; padding-inline: clamp(1.25rem,5vw,5rem); }
+.nav-brand { font-size: 1.08rem; letter-spacing: .04em; }
+.nav-link { color: #b8c0cd; }
+.nav-actions > .btn-primary { background: var(--amber); color: #12150c; border-color: var(--amber); }
+
+.hero {
+  width: min(100%, 1560px); max-width: none; min-height: min(900px, calc(100svh - 64px));
+  padding: clamp(4rem,8vh,7rem) clamp(1.25rem,6vw,6.5rem);
+  grid-template-columns: minmax(0,.9fr) minmax(400px,1.1fr); gap: clamp(1rem,4vw,4rem);
+  overflow: hidden; isolation: isolate;
+  background: radial-gradient(ellipse at 77% 48%, rgba(78,104,128,.13), transparent 38%),
+              radial-gradient(ellipse at 12% 8%, rgba(212,255,98,.055), transparent 32%);
+}
+.hero::before { width: 900px; height: 900px; top: -35%; left: -15%; opacity:.7; }
+.hero::after { content:""; position:absolute; z-index:-1; inset:0; pointer-events:none; opacity:.16;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:72px 72px; mask-image:linear-gradient(90deg,transparent,black 48%,black); }
+.hero-left { max-width:680px; }
+.hero-eyebrow { border-radius:999px; padding:8px 14px; color:var(--amber); background:rgba(212,255,98,.07); border-color:rgba(212,255,98,.25); text-transform:uppercase; letter-spacing:.12em; font:600 .67rem 'JetBrains Mono',monospace; }
+.hero-eyebrow::before { box-shadow:0 0 14px var(--amber); }
+.hero-avatar { width:52px; height:52px; margin:0 0 1rem; border:1px solid rgba(255,255,255,.32); box-shadow:0 0 40px rgba(212,255,98,.11); }
+.hero h1 { font-size:clamp(2.6rem,4.2vw,4.7rem); letter-spacing:-.055em; color:#fff; background:none; -webkit-text-fill-color:#fff; animation:fadeup .6s var(--ease) .15s both; margin-bottom:.6rem; }
+.hero-statement { max-width:none; margin:0 0 1.1rem; font:600 clamp(3.2rem,4.3vw,4.4rem)/.96 'Source Serif 4',Georgia,serif; letter-spacing:-.06em; color:#f4f1e9; }
+.hero-statement::first-line { color:#f4f1e9; }
+.hero-role { gap:.35rem; margin-bottom:1rem; color:#d4ff62; font-size:clamp(.85rem,1.5vw,1.02rem); }
+.hero-role span:not(.role-label) { color:#647286; margin:0 .2rem; }
+.hero-pitch { max-width:570px; font-size:clamp(1rem,1.4vw,1.16rem); line-height:1.75; color:#b9c1ce; }
+.hero-pitch strong { color:#f4f1e9; }
+.hero-actions { gap:.65rem; }
+.hero-actions .btn-primary { background:var(--amber); color:#10140a; border-color:var(--amber); padding:12px 20px; }
+.hero-actions .btn-ghost { background:rgba(255,255,255,.035); border-color:rgba(255,255,255,.13); color:#e4e8ef; padding:12px 18px; }
+.hero-featured { margin-top:1.4rem; background:rgba(255,255,255,.035); border-color:rgba(255,255,255,.12); border-radius:14px; backdrop-filter:blur(14px); }
+.hero-featured-title { font-size:1.05rem; }
+.hero-proof { align-self:stretch; min-height:520px; padding:0; border:0; border-radius:0; overflow:visible; background:transparent; box-shadow:none; display:flex; flex-direction:column; justify-content:flex-end; isolation:isolate; }
+.hero-proof::before { content:none; }
+.system-canvas { position:absolute; inset:0; z-index:-1; width:100%; height:100%; }
+.hero-proof::after { content:""; position:absolute; z-index:-1; width:min(80%,530px); aspect-ratio:1; left:50%; top:45%; transform:translate(-50%,-50%); border:1px solid rgba(180,201,222,.16); border-radius:50%; box-shadow:0 0 90px rgba(98,229,212,.06), inset 0 0 90px rgba(193,167,255,.05); animation:scene-breathe 9s ease-in-out infinite alternate; }
+.scene-overline { position:absolute; top:3%; left:5%; color:#99a8ba; font:500 .65rem 'JetBrains Mono',monospace; text-transform:uppercase; letter-spacing:.2em; }
+.scene-node { position:absolute; display:grid; place-items:center; min-width:108px; height:42px; padding:0 15px; border:1px solid rgba(255,255,255,.17); border-radius:999px; background:rgba(13,17,25,.78); backdrop-filter:blur(14px); color:#e8edf3; font:600 .65rem 'JetBrains Mono',monospace; letter-spacing:.15em; box-shadow:0 12px 40px rgba(0,0,0,.24); animation:node-drift 7s ease-in-out infinite; }
+.scene-node--source { top:20%; left:8%; color:var(--purple); border-color:rgba(193,167,255,.32); }
+.scene-node--system { top:36%; right:7%; color:var(--amber); border-color:rgba(212,255,98,.32); animation-delay:-2.3s; }
+.scene-node--impact { bottom:29%; left:19%; color:var(--teal); border-color:rgba(98,229,212,.32); animation-delay:-4.4s; }
+@keyframes node-drift { 50% { transform:translate3d(0,-12px,22px); } }
+@keyframes scene-breathe { to { transform:translate(-50%,-50%) scale(1.035) rotate(8deg); border-color:rgba(98,229,212,.3); } }
+.hero-proof-kicker { position:relative; z-index:1; color:#d4ff62; margin:0 0 .7rem; }
+.proof-list { position:relative; z-index:1; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.65rem; }
+.proof-item { min-width:0; display:flex; flex-direction:column; gap:.35rem; padding:1rem .9rem; border:1px solid rgba(255,255,255,.13); border-radius:14px; background:rgba(9,12,18,.78); backdrop-filter:blur(16px); }
+.proof-value { font-size:1.8rem; color:var(--amber); }
+.proof-copy { color:#b9c1ce; font-size:.69rem; line-height:1.45; }
+.hero-proof-footer { margin-top:.75rem; border-top:1px solid rgba(255,255,255,.14); padding-top:.75rem; color:#97a3b4; }
+.hero-proof-footer a { color:var(--amber); }
+.metrics-strip { background:#0b0e14; border-block:1px solid #202631; }
+.metrics-inner { max-width:1360px; }
+.metric { border-color:#252d3a; }
+.metric-num { color:var(--amber); font-size:clamp(2.2rem,4vw,3.6rem); }
+.metric-label { color:#aeb8c8; }
+.section,.section-wide { padding-block:clamp(4rem,8vw,8rem); }
+.section-label { color:var(--teal); letter-spacing:.2em; font-size:.66rem; }
+.section h2,.section-wide h2 { max-width:16ch; margin-bottom:1.35rem; font-size:clamp(2.5rem,5vw,4.5rem); letter-spacing:-.055em; line-height:.99; }
+.section p,.section-wide > p { max-width:70ch; color:#b9c1ce!important; font-size:1rem!important; line-height:1.8; }
+#tools { max-width:1440px; position:relative; }
+#tools::before { content:"01"; position:absolute; top:4rem; right:clamp(1.5rem,6vw,6rem); color:rgba(255,255,255,.045); font:700 clamp(8rem,20vw,17rem)/1 'Source Serif 4',Georgia,serif; pointer-events:none; }
+.tool-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; perspective:1200px; }
+.tool-card { min-height:320px; padding:1.35rem; border-color:#293241; border-radius:16px; background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012)); box-shadow:0 14px 40px rgba(0,0,0,.12); transform-style:preserve-3d; transition:transform .35s ease,border-color .35s ease,background .35s ease,box-shadow .35s ease; }
+.tool-card:nth-child(4n+2) { background:linear-gradient(150deg,rgba(193,167,255,.075),rgba(255,255,255,.012)); }
+.tool-card:nth-child(4n+3) { background:linear-gradient(150deg,rgba(98,229,212,.07),rgba(255,255,255,.012)); }
+.tool-card:nth-child(4n+4) { background:linear-gradient(150deg,rgba(212,255,98,.065),rgba(255,255,255,.012)); }
+.tool-card:hover { transform:translateY(-8px) rotateX(2deg) rotateY(-2deg); border-color:rgba(212,255,98,.45); box-shadow:0 25px 65px rgba(0,0,0,.3),0 0 28px rgba(212,255,98,.07); }
+.tool-icon { width:48px; height:48px; border-radius:14px; display:grid; place-items:center; background:rgba(255,255,255,.06); font-size:1.35rem; }
+.tool-name { margin-top:1rem; font-size:1.18rem; color:#f4f1e9; }
+.tool-desc { color:#aeb8c8; font-size:.82rem; line-height:1.65; }
+.tool-tag { color:#c2cad5; background:rgba(255,255,255,.055); border-color:rgba(255,255,255,.08); }
+.tool-cta { color:var(--amber); margin-top:auto; }
+#achievements { max-width:1440px; background:radial-gradient(ellipse at 8% 50%,rgba(193,167,255,.06),transparent 38%); }
+.achievement-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+.achievement-item { min-height:190px; padding:1.4rem; border:1px solid #252d3a; border-radius:16px; background:rgba(255,255,255,.025); grid-template-columns:48px minmax(0,1fr); align-items:start; }
+.achievement-item:first-child { border-top:1px solid #252d3a; }
+.achievement-item::before { content:none; }
+.achievement-item:hover { background:rgba(255,255,255,.05); transform:translateY(-3px); }
+.achievement-metric { font-size:1.5rem; color:var(--amber); }
+.achievement-title { font-size:1rem; color:#f4f1e9; }
+.achievement-text { color:#aeb8c8; font-size:.86rem; }
+.achievement-org { color:#8490a3; }
+#about { max-width:1440px; background:linear-gradient(180deg,rgba(255,255,255,.018),transparent); }
+.about-body { gap:clamp(2rem,6vw,6rem); }
+.about-panel,.sidebar-card,.hero-panel { background:rgba(255,255,255,.025); border-color:#252d3a; }
+#portfolio { max-width:1440px; }
+.work-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+.work-card { min-height:180px; padding:1.3rem; border-radius:14px; background:linear-gradient(145deg,rgba(255,255,255,.04),rgba(255,255,255,.012)); border-color:#252d3a; }
+.work-card:hover { border-color:rgba(98,229,212,.4); transform:translateY(-4px); }
+#media { max-width:none; width:min(100%,1440px); padding-inline:clamp(1.25rem,6vw,6.5rem); }
+.media-placeholder { min-height:390px; border-radius:22px; border-color:#293241; background:radial-gradient(ellipse at 55% 50%,rgba(193,167,255,.11),transparent 32%),radial-gradient(ellipse at 50% 120%,rgba(98,229,212,.08),transparent 58%),#0b0e14; }
+.media-orbit { width:330px; height:330px; border-color:rgba(98,229,212,.36); box-shadow:0 0 110px rgba(98,229,212,.09),inset 0 0 80px rgba(193,167,255,.08); }
+.media-placeholder-label { color:#d9e0eb; letter-spacing:.16em; text-transform:uppercase; }
+#experience { max-width:1440px; }
+.exp-timeline { border-color:#293241; }
+.exp-item { border-color:#293241; }
+.exp-role { color:#f4f1e9; }
+.exp-company,.exp-points { color:#b9c1ce; }
+#skills,#education,#certifications,#testimonials { max-width:1440px; }
+.skill-card,.testimonial-card { background:rgba(255,255,255,.025); border-color:#252d3a; }
+.cert-item { border-color:#252d3a; }
+.contact-box { background:radial-gradient(ellipse at 50% 0,rgba(212,255,98,.09),transparent 55%),#10141c; border-color:#303a49; }
+.contact-box::before { background:linear-gradient(90deg,var(--amber),var(--teal),var(--purple)); }
+.contact-btn.primary { color:#10140a; background:var(--amber); border-color:var(--amber); }
+.footer { background:#06080c; border-color:#252d3a; }
+.footer-copy { color:#bdc6d3!important; }
+.footer-links a { color:#c2cad5; }
+.chat-btn { color:#10140a; background:var(--amber); border:1px solid rgba(212,255,98,.6); box-shadow:0 12px 35px rgba(0,0,0,.38),0 0 22px rgba(212,255,98,.1); }
+.chat-btn:hover { color:#10140a; background:var(--amber-light); }
+.chat-btn-dot { background:#18210c; box-shadow:0 0 12px rgba(24,33,12,.5); }
+.chat-panel { background:#10141c; border-color:#354151; }
+.chat-header { background:#0b0e14; border-color:#293241; }
+.chat-disclaimer { color:#bdc6d3; background:#151a24; }
+.chat-disclaimer a,.chat-feedback { color:var(--amber); }
+.chat-feedback { display:block; padding:.55rem .85rem; border-top:1px solid #293241; font-size:.76rem; text-align:right; text-decoration:none; }
+
+:root[data-theme="light"] .hero { background:radial-gradient(ellipse at 78% 48%,rgba(82,140,156,.13),transparent 38%),radial-gradient(ellipse at 12% 8%,rgba(110,145,43,.07),transparent 32%); }
+:root[data-theme="light"] .hero::after { opacity:.07; }
+:root[data-theme="light"] .hero h1 { color:#11151b; -webkit-text-fill-color:#11151b; }
+:root[data-theme="light"] .hero-statement { color:#11151b; }
+:root[data-theme="light"] .hero-pitch { color:#4a5360; }
+:root[data-theme="light"] .hero-pitch strong { color:#11151b; }
+:root[data-theme="light"] .hero-actions .btn-ghost { background:rgba(255,255,255,.75); color:#27303a; border-color:rgba(20,30,40,.18); }
+:root[data-theme="light"] .hero-featured { background:rgba(255,255,255,.7); border-color:rgba(20,30,40,.15); }
+:root[data-theme="light"] .proof-item { background:rgba(255,255,255,.84); border-color:rgba(20,30,40,.16); }
+:root[data-theme="light"] .proof-copy { color:#4a5360; }
+:root[data-theme="light"] .scene-node { color:#263240; background:rgba(255,255,255,.78); }
+:root[data-theme="light"] .scene-overline { color:#49596b; }
+:root[data-theme="light"] .tool-card { background:linear-gradient(145deg,#fff,#f2f5f7); border-color:#d7dee5; }
+:root[data-theme="light"] .tool-name,:root[data-theme="light"] .achievement-title,:root[data-theme="light"] .exp-role { color:#171b21; }
+:root[data-theme="light"] .tool-desc,:root[data-theme="light"] .achievement-text,:root[data-theme="light"] .exp-points { color:#4e5968; }
+:root[data-theme="light"] .achievement-item { background:#fff; border-color:#d7dee5; }
+:root[data-theme="light"] .media-placeholder { background:radial-gradient(ellipse at 55% 50%,rgba(193,167,255,.17),transparent 32%),#edf2f4; }
+
+@media (max-width: 900px) {
+  .hero { min-height:0; grid-template-columns:1fr; padding:4.5rem clamp(1.25rem,5vw,3rem) 2.5rem; }
+  .hero-left { max-width:720px; }
+  .hero-proof { min-height:420px; }
+  .scene-node--source { left:12%; }
+  .tool-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 640px) {
+  .hero { padding:3rem 1.25rem 6rem; }
+  .hero-statement { max-width:none; font-size:clamp(2.7rem,10.5vw,3.8rem); line-height:1; }
+  .hero-proof { min-height:340px; }
+  .proof-item { padding:.7rem .65rem; }
+  .proof-value { font-size:1.35rem; }
+  .proof-copy { font-size:.62rem; }
+  .scene-node { min-width:90px; height:36px; font-size:.57rem; }
+  .tool-grid,.achievement-list,.work-grid { grid-template-columns:1fr; }
+  .tool-card { min-height:250px; }
+  .achievement-item { min-height:0; }
+  .media-placeholder { min-height:300px; }
+  .media-orbit { width:230px; height:230px; }
+  .chat-widget { right:.75rem; bottom:.75rem; }
+}
+@media (prefers-reduced-motion: reduce) { .scene-node,.hero-proof::after { animation:none!important; } }
+:root[data-theme="light"] .hero-eyebrow { color:#456121; background:rgba(255,255,255,.82); border-color:#9bb56d; }
+:root[data-theme="light"] .hero-role { color:#4d6928; }
+:root[data-theme="light"] .hero-role span:not(.role-label) { color:#68768a; }
+:root[data-theme="light"] .hero-proof-kicker { color:#4d6928; }
+:root[data-theme="light"] .hero-proof-footer { color:#586475; }
+:root[data-theme="light"] .tool-tag { color:#3e4a58; background:#e8edf1; border-color:#d2dae2; }
+:root[data-theme="light"] .achievement-org { color:#5c6876; }
+:root[data-theme="light"] .section p,:root[data-theme="light"] .section-wide > p { color:#4a5360!important; }
+:root[data-theme="light"] .exp-company,:root[data-theme="light"] .exp-points { color:#4a5360; }
+\n</style>
 </head>
 <body>
 
@@ -1014,8 +1207,8 @@ body {
   <div class="nav-inner">
     <a href="#" class="nav-brand">Sulagna<span>.</span></a>
     <div class="nav-links">
-      <a href="#about"      class="nav-link">About</a>
       <a href="#tools"      class="nav-link">Tools</a>
+      <a href="#about"      class="nav-link">About</a>
       <a href="portfolio.html" class="nav-link">Portfolio</a>
       <a href="#media" class="nav-link">Ideas &amp; media</a>
       <a href="https://sulagnasasmal.github.io/blog/" target="_blank" rel="noopener" class="nav-link">Blog ↗</a>
@@ -1046,20 +1239,20 @@ body {
 <!-- ═══ HERO ═══ -->
 <main id="main-content">
 <section class="hero">
-  <div class="cinematic-scene" aria-hidden="true"><div class="cinematic-orb"></div><i class="cinematic-node"></i><i class="cinematic-node"></i><i class="cinematic-node"></i></div>
   <div class="hero-left">
     <div class="hero-eyebrow">Documentation systems, tools, and ideas</div>
     <img class="hero-avatar" src="Sulagnapic.jpeg" alt="Sulagna Sasmal" width="64" height="64" fetchpriority="high">
     <h1>Sulagna Sasmal</h1>
+    <h2 class="hero-statement">Documentation,<br><span>built with AI.</span></h2>
     <p class="hero-role">
       <span class="role-label">Documentation Engineer</span><span aria-hidden="true">·</span><span class="role-label">Information Architect</span><span aria-hidden="true">·</span><span class="role-label">AI Tools Builder</span>
     </p>
     <p class="hero-pitch">
-      I turn complex products into documentation systems people can navigate, trust, and ship alongside code.
-      <strong>Strategy, technical depth, and the tooling to keep every page accurate.</strong>
+      I build documentation systems and AI tools that help teams create, deliver, and measure their docs.
+      <strong>Twenty years in enterprise software. I build with AI, not just write about it.</strong>
     </p>
     <div class="hero-actions">
-      <a href="#portfolio" class="btn btn-primary">Explore selected work ↓</a>
+      <a href="#tools" class="btn btn-primary">Explore my tools ↓</a>
       <a href="mailto:sulagna.sasmal@gmail.com" class="btn btn-ghost">Start a conversation ↗</a>
       <a href="./Sulagna-Sasmal-CV.pdf" download class="btn btn-ghost">Download CV ↓</a>
     </div>
@@ -1074,7 +1267,12 @@ body {
     </div>
   </div>
 
-  <aside class="hero-proof" aria-label="Career highlights">
+  <aside class="hero-proof" aria-label="Animated documentation systems and career highlights">
+    <canvas class="system-canvas" id="system-canvas" aria-hidden="true"></canvas>
+    <div class="scene-overline">A living documentation system</div>
+    <div class="scene-node scene-node--source">IDEAS</div>
+    <div class="scene-node scene-node--system">SYSTEMS</div>
+    <div class="scene-node scene-node--impact">IMPACT</div>
     <div class="hero-proof-kicker">Ideas turned into systems</div>
     <div class="proof-list">
       <div class="proof-item">
@@ -1122,6 +1320,180 @@ body {
 </div>
 
 <!-- ═══ ABOUT ═══ -->
+<section class="section-wide" id="tools">
+  <div class="section-label">Built tools</div>
+  <h2>Documentation tools I build and ship</h2>
+  <p style="color:var(--text-2);font-size:0.95rem;margin-bottom:1.75rem;">
+    Eight production tools covering docs-as-code infrastructure, AI-prompt frameworks, documentation generation, RAG search, analytics, OpenAPI rendering, video automation, and CLI linting. Each solves a real workflow problem.
+  </p>
+  <div class="tool-grid">
+
+    <a class="tool-card" href="https://sulagnasasmal.github.io/Documentation-Center-Platform/" target="_blank" rel="noopener">
+      <span class="tool-icon">🧱</span>
+      <h3 class="tool-name">DocForge</h3>
+      <div class="tool-desc">Docs-as-Code platform prototype with six integrated modules: live Markdown editor, DITA content map, Vale/MSTP style linting, multi-format build outputs, pipeline dashboard, and YAML configuration.</div>
+      <div class="tool-tags">
+        <span class="tool-tag">Docs-as-Code</span><span class="tool-tag">Vale</span><span class="tool-tag">DITA</span><span class="tool-tag">YAML</span>
+      </div>
+      <span class="tool-cta">Live prototype ↗</span>
+    </a>
+
+    <a class="tool-card" href="https://sulagnasasmal.github.io/repodocs-ai/" target="_blank" rel="noopener">
+      <span class="tool-icon">🤖</span>
+      <h3 class="tool-name">RepoDocs AI</h3>
+      <div class="tool-desc">AI-prompt-powered docs-as-code system for SaaS API teams. Reusable templates, Claude-powered drafting prompts, automated validation, OpenAPI-to-Markdown generation, and multi-platform export (Notion, Confluence, PDF).</div>
+      <div class="tool-tags">
+        <span class="tool-tag">Claude API</span><span class="tool-tag">Node.js</span><span class="tool-tag">GitHub Actions</span><span class="tool-tag">OpenAPI</span>
+      </div>
+      <span class="tool-cta">Live site ↗</span>
+    </a>
+
+    <a class="tool-card" href="https://doccraft-ten.vercel.app/" target="_blank" rel="noopener">
+      <span class="tool-icon">✍️</span>
+      <h3 class="tool-name">DocCraft AI</h3>
+      <div class="tool-desc">Full-stack documentation generator. Converts raw inputs into polished docs with GPT-4o, compliance checking, Mermaid diagrams, and multi-format export (HTML, Markdown, DOCX, PDF).</div>
+      <div class="tool-tags">
+        <span class="tool-tag">Next.js</span><span class="tool-tag">GPT-4o</span><span class="tool-tag">FastAPI</span><span class="tool-tag">DOCX · PDF</span>
+      </div>
+      <span class="tool-cta">Live app ↗</span>
+    </a>
+
+    <a class="tool-card" href="https://sulagnasasmal.github.io/docquery/" target="_blank" rel="noopener">
+      <span class="tool-icon">💬</span>
+      <h3 class="tool-name">DocQuery</h3>
+      <div class="tool-desc">RAG-powered Q&amp;A over technical documentation. Ask natural language questions, get answers grounded in your own doc corpus.</div>
+      <div class="tool-tags">
+        <span class="tool-tag">Python</span><span class="tool-tag">LangChain</span><span class="tool-tag">FAISS</span><span class="tool-tag">OpenAI</span>
+      </div>
+      <span class="tool-cta">Live demo ↗</span>
+    </a>
+
+    <a class="tool-card" href="https://sulagnasasmal.github.io/docpulse/" target="_blank" rel="noopener">
+      <span class="tool-icon">📊</span>
+      <h3 class="tool-name">DocPulse</h3>
+      <div class="tool-desc">Documentation health and analytics dashboard. Tracks coverage gaps, staleness signals, and content quality metrics across a doc set.</div>
+      <div class="tool-tags">
+        <span class="tool-tag">Next.js</span><span class="tool-tag">D3.js</span><span class="tool-tag">Analytics</span>
+      </div>
+      <span class="tool-cta">Live demo ↗</span>
+    </a>
+
+    <a class="tool-card" href="https://sulagnasasmal.github.io/specflow/" target="_blank" rel="noopener">
+      <span class="tool-icon">⚡</span>
+      <h3 class="tool-name">SpecFlow</h3>
+      <div class="tool-desc">Interactive OpenAPI specification renderer and validator. Paste a spec, get a fully navigable, testable API reference in seconds.</div>
+      <div class="tool-tags">
+        <span class="tool-tag">JavaScript</span><span class="tool-tag">OpenAPI</span><span class="tool-tag">Swagger</span>
+      </div>
+      <span class="tool-cta">Live demo ↗</span>
+    </a>
+
+    <a class="tool-card" href="https://github.com/SulagnaSasmal/ppt-to-mp4-doc-automation" target="_blank" rel="noopener">
+      <span class="tool-icon">🎬</span>
+      <h3 class="tool-name">PPT → MP4 Pipeline</h3>
+      <div class="tool-desc">Automated narrated documentation from PowerPoint slides. Drives Azure TTS narration and FFmpeg video assembly, with zero manual recording.</div>
+      <div class="tool-tags">
+        <span class="tool-tag">Python</span><span class="tool-tag">Azure TTS</span><span class="tool-tag">FFmpeg</span><span class="tool-tag">FastAPI</span>
+      </div>
+      <span class="tool-cta">GitHub ↗</span>
+    </a>
+
+    <a class="tool-card" href="https://github.com/SulagnaSasmal/docforge-lint" target="_blank" rel="noopener">
+      <span class="tool-icon">🔍</span>
+      <h3 class="tool-name">@docforge/lint</h3>
+      <div class="tool-desc">CLI linter for documentation health. Runs static rules (style, structure, terminology) and an LLM semantic scoring layer across Markdown projects. 103 passing tests across two phases.</div>
+      <div class="tool-tags">
+        <span class="tool-tag">TypeScript</span><span class="tool-tag">Node.js</span><span class="tool-tag">LLM</span><span class="tool-tag">CLI</span>
+      </div>
+      <span class="tool-cta">GitHub ↗</span>
+    </a>
+
+  </div>
+  <a href="https://sulagnasasmal.github.io/ai-doc-tools/" target="_blank" rel="noopener" class="btn btn-primary">Explore all tools at AI Tools Portal ↗</a>
+</section>
+
+<div class="divider"><hr></div>
+
+<section class="section" id="achievements">
+  <div class="section-label">Impact</div>
+  <h2>Measurable results across 20 years</h2>
+  <div class="achievement-list">
+
+    <div class="achievement-item">
+      <div class="achievement-icon">📉</div>
+      <div>
+        <div class="achievement-metric">80% cost reduction</div>
+        <h3 class="achievement-title">Localization cost cut at Avaya</h3>
+        <div class="achievement-text">Reduced per-document localization costs by 80% through XML-based image management and Adobe InDesign migration. Eliminated per-image translation overhead across multi-language releases.</div>
+        <div class="achievement-org">Avaya India · 2013–2017</div>
+      </div>
+    </div>
+
+    <div class="achievement-item">
+      <div class="achievement-icon">🤖</div>
+      <div>
+        <div class="achievement-metric">Solo-built</div>
+        <h3 class="achievement-title">RepoDocs AI: Claude-powered docs-as-code framework</h3>
+        <div class="achievement-text">Built and shipped RepoDocs AI, an AI-prompt-powered documentation system for SaaS API teams. Provides reusable templates, Claude API drafting prompts, automated GitHub Actions validation, OpenAPI-to-Markdown generation, and multi-platform export (Notion, Confluence, PDF).</div>
+        <div class="achievement-org">Independent project · 2026</div>
+      </div>
+    </div>
+
+    <div class="achievement-item">
+      <div class="achievement-icon">✍️</div>
+      <div>
+        <div class="achievement-metric">Solo-built</div>
+        <h3 class="achievement-title">DocCraft AI: full-stack documentation generator</h3>
+        <div class="achievement-text">Built and launched DocCraft AI (Next.js + GPT-4o), a full-stack tool that converts raw inputs into polished documentation with compliance checking, Mermaid diagram generation, and multi-format export (HTML, Markdown, DOCX, PDF).</div>
+        <div class="achievement-org">Independent project · 2024</div>
+      </div>
+    </div>
+
+    <div class="achievement-item">
+      <div class="achievement-icon">🎬</div>
+      <div>
+        <div class="achievement-metric">1,800 lines</div>
+        <h3 class="achievement-title">PPT-to-Video narration pipeline</h3>
+        <div class="achievement-text">Engineered a PPT-to-Video automation pipeline using Python, FastAPI, Azure TTS, and FFmpeg. Eliminates manual recording for narrated documentation delivery.</div>
+        <div class="achievement-org">Independent project · 2024</div>
+      </div>
+    </div>
+
+    <div class="achievement-item">
+      <div class="achievement-icon">🔀</div>
+      <div>
+        <div class="achievement-metric">5 product lines</div>
+        <h3 class="achievement-title">End-to-end GitHub migration</h3>
+        <div class="achievement-text">Led the migration of GitLab documentation workflows to GitHub across five product lines. Designed branching models that reduced release misalignment and improved traceability across the team.</div>
+        <div class="achievement-org">NICE Actimize · 2021</div>
+      </div>
+    </div>
+
+    <div class="achievement-item">
+      <div class="achievement-icon">⚙️</div>
+      <div>
+        <div class="achievement-metric">4 of 7 tools adopted</div>
+        <h3 class="achievement-title">AI governance framework for documentation teams</h3>
+        <div class="achievement-text">Piloted GitHub Copilot across a team of 8 writers. Defined prompt standards, review workflows, and governance controls. Evaluated seven AI tools and formally adopted four across the documentation team.</div>
+        <div class="achievement-org">NICE Actimize · 2023–2024</div>
+      </div>
+    </div>
+
+    <div class="achievement-item">
+      <div class="achievement-icon">⭐</div>
+      <div>
+        <div class="achievement-metric">3× Star Performer</div>
+        <h3 class="achievement-title">Highest individual recognition at NICE Actimize</h3>
+        <div class="achievement-text">Awarded three times over nine years for documentation leadership, Docs-as-Code transformation, and AI tooling adoption. Also recognized with Writer of the Month and a 97% editorial quality score at Avaya.</div>
+        <div class="achievement-org">NICE Actimize &amp; Avaya India</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"><hr></div>
+
 <section class="section" id="about">
   <div class="section-label">About</div>
   <h2>Documentation that thinks like engineering.</h2>
@@ -1255,180 +1627,6 @@ body {
 </section>
 
 <div class="divider"><hr></div>
-
-<!-- ═══ ACHIEVEMENTS ═══ -->
-<section class="section" id="achievements">
-  <div class="section-label">Impact</div>
-  <h2>Measurable results across 20 years</h2>
-  <div class="achievement-list">
-
-    <div class="achievement-item">
-      <div class="achievement-icon">📉</div>
-      <div>
-        <div class="achievement-metric">80% cost reduction</div>
-        <h3 class="achievement-title">Localization cost cut at Avaya</h3>
-        <div class="achievement-text">Reduced per-document localization costs by 80% through XML-based image management and Adobe InDesign migration. Eliminated per-image translation overhead across multi-language releases.</div>
-        <div class="achievement-org">Avaya India · 2013–2017</div>
-      </div>
-    </div>
-
-    <div class="achievement-item">
-      <div class="achievement-icon">🤖</div>
-      <div>
-        <div class="achievement-metric">Solo-built</div>
-        <h3 class="achievement-title">RepoDocs AI: Claude-powered docs-as-code framework</h3>
-        <div class="achievement-text">Built and shipped RepoDocs AI, an AI-prompt-powered documentation system for SaaS API teams. Provides reusable templates, Claude API drafting prompts, automated GitHub Actions validation, OpenAPI-to-Markdown generation, and multi-platform export (Notion, Confluence, PDF).</div>
-        <div class="achievement-org">Independent project · 2026</div>
-      </div>
-    </div>
-
-    <div class="achievement-item">
-      <div class="achievement-icon">✍️</div>
-      <div>
-        <div class="achievement-metric">Solo-built</div>
-        <h3 class="achievement-title">DocCraft AI: full-stack documentation generator</h3>
-        <div class="achievement-text">Built and launched DocCraft AI (Next.js + GPT-4o), a full-stack tool that converts raw inputs into polished documentation with compliance checking, Mermaid diagram generation, and multi-format export (HTML, Markdown, DOCX, PDF).</div>
-        <div class="achievement-org">Independent project · 2024</div>
-      </div>
-    </div>
-
-    <div class="achievement-item">
-      <div class="achievement-icon">🎬</div>
-      <div>
-        <div class="achievement-metric">1,800 lines</div>
-        <h3 class="achievement-title">PPT-to-Video narration pipeline</h3>
-        <div class="achievement-text">Engineered a PPT-to-Video automation pipeline using Python, FastAPI, Azure TTS, and FFmpeg. Eliminates manual recording for narrated documentation delivery.</div>
-        <div class="achievement-org">Independent project · 2024</div>
-      </div>
-    </div>
-
-    <div class="achievement-item">
-      <div class="achievement-icon">🔀</div>
-      <div>
-        <div class="achievement-metric">5 product lines</div>
-        <h3 class="achievement-title">End-to-end GitHub migration</h3>
-        <div class="achievement-text">Led the migration of GitLab documentation workflows to GitHub across five product lines. Designed branching models that reduced release misalignment and improved traceability across the team.</div>
-        <div class="achievement-org">NICE Actimize · 2021</div>
-      </div>
-    </div>
-
-    <div class="achievement-item">
-      <div class="achievement-icon">⚙️</div>
-      <div>
-        <div class="achievement-metric">4 of 7 tools adopted</div>
-        <h3 class="achievement-title">AI governance framework for documentation teams</h3>
-        <div class="achievement-text">Piloted GitHub Copilot across a team of 8 writers. Defined prompt standards, review workflows, and governance controls. Evaluated seven AI tools and formally adopted four across the documentation team.</div>
-        <div class="achievement-org">NICE Actimize · 2023–2024</div>
-      </div>
-    </div>
-
-    <div class="achievement-item">
-      <div class="achievement-icon">⭐</div>
-      <div>
-        <div class="achievement-metric">3× Star Performer</div>
-        <h3 class="achievement-title">Highest individual recognition at NICE Actimize</h3>
-        <div class="achievement-text">Awarded three times over nine years for documentation leadership, Docs-as-Code transformation, and AI tooling adoption. Also recognized with Writer of the Month and a 97% editorial quality score at Avaya.</div>
-        <div class="achievement-org">NICE Actimize &amp; Avaya India</div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<div class="divider"><hr></div>
-
-<!-- ═══ AI TOOLS ═══ -->
-<section class="section-wide" id="tools">
-  <div class="section-label">Built tools</div>
-  <h2>Documentation tools I build and ship</h2>
-  <p style="color:var(--text-2);font-size:0.95rem;margin-bottom:1.75rem;">
-    Eight production tools covering docs-as-code infrastructure, AI-prompt frameworks, documentation generation, RAG search, analytics, OpenAPI rendering, video automation, and CLI linting. Each solves a real workflow problem.
-  </p>
-  <div class="tool-grid">
-
-    <a class="tool-card" href="https://sulagnasasmal.github.io/Documentation-Center-Platform/" target="_blank" rel="noopener">
-      <span class="tool-icon">🧱</span>
-      <h3 class="tool-name">DocForge</h3>
-      <div class="tool-desc">Docs-as-Code platform prototype with six integrated modules: live Markdown editor, DITA content map, Vale/MSTP style linting, multi-format build outputs, pipeline dashboard, and YAML configuration.</div>
-      <div class="tool-tags">
-        <span class="tool-tag">Docs-as-Code</span><span class="tool-tag">Vale</span><span class="tool-tag">DITA</span><span class="tool-tag">YAML</span>
-      </div>
-      <span class="tool-cta">Live prototype ↗</span>
-    </a>
-
-    <a class="tool-card" href="https://sulagnasasmal.github.io/repodocs-ai/" target="_blank" rel="noopener">
-      <span class="tool-icon">🤖</span>
-      <h3 class="tool-name">RepoDocs AI</h3>
-      <div class="tool-desc">AI-prompt-powered docs-as-code system for SaaS API teams. Reusable templates, Claude-powered drafting prompts, automated validation, OpenAPI-to-Markdown generation, and multi-platform export (Notion, Confluence, PDF).</div>
-      <div class="tool-tags">
-        <span class="tool-tag">Claude API</span><span class="tool-tag">Node.js</span><span class="tool-tag">GitHub Actions</span><span class="tool-tag">OpenAPI</span>
-      </div>
-      <span class="tool-cta">Live site ↗</span>
-    </a>
-
-    <a class="tool-card" href="https://doccraft-ten.vercel.app/" target="_blank" rel="noopener">
-      <span class="tool-icon">✍️</span>
-      <h3 class="tool-name">DocCraft AI</h3>
-      <div class="tool-desc">Full-stack documentation generator. Converts raw inputs into polished docs with GPT-4o, compliance checking, Mermaid diagrams, and multi-format export (HTML, Markdown, DOCX, PDF).</div>
-      <div class="tool-tags">
-        <span class="tool-tag">Next.js</span><span class="tool-tag">GPT-4o</span><span class="tool-tag">FastAPI</span><span class="tool-tag">DOCX · PDF</span>
-      </div>
-      <span class="tool-cta">Live app ↗</span>
-    </a>
-
-    <a class="tool-card" href="https://sulagnasasmal.github.io/docquery/" target="_blank" rel="noopener">
-      <span class="tool-icon">💬</span>
-      <h3 class="tool-name">DocQuery</h3>
-      <div class="tool-desc">RAG-powered Q&amp;A over technical documentation. Ask natural language questions, get answers grounded in your own doc corpus.</div>
-      <div class="tool-tags">
-        <span class="tool-tag">Python</span><span class="tool-tag">LangChain</span><span class="tool-tag">FAISS</span><span class="tool-tag">OpenAI</span>
-      </div>
-      <span class="tool-cta">Live demo ↗</span>
-    </a>
-
-    <a class="tool-card" href="https://sulagnasasmal.github.io/docpulse/" target="_blank" rel="noopener">
-      <span class="tool-icon">📊</span>
-      <h3 class="tool-name">DocPulse</h3>
-      <div class="tool-desc">Documentation health and analytics dashboard. Tracks coverage gaps, staleness signals, and content quality metrics across a doc set.</div>
-      <div class="tool-tags">
-        <span class="tool-tag">Next.js</span><span class="tool-tag">D3.js</span><span class="tool-tag">Analytics</span>
-      </div>
-      <span class="tool-cta">Live demo ↗</span>
-    </a>
-
-    <a class="tool-card" href="https://sulagnasasmal.github.io/specflow/" target="_blank" rel="noopener">
-      <span class="tool-icon">⚡</span>
-      <h3 class="tool-name">SpecFlow</h3>
-      <div class="tool-desc">Interactive OpenAPI specification renderer and validator. Paste a spec, get a fully navigable, testable API reference in seconds.</div>
-      <div class="tool-tags">
-        <span class="tool-tag">JavaScript</span><span class="tool-tag">OpenAPI</span><span class="tool-tag">Swagger</span>
-      </div>
-      <span class="tool-cta">Live demo ↗</span>
-    </a>
-
-    <a class="tool-card" href="https://github.com/SulagnaSasmal/ppt-to-mp4-doc-automation" target="_blank" rel="noopener">
-      <span class="tool-icon">🎬</span>
-      <h3 class="tool-name">PPT → MP4 Pipeline</h3>
-      <div class="tool-desc">Automated narrated documentation from PowerPoint slides. Drives Azure TTS narration and FFmpeg video assembly, with zero manual recording.</div>
-      <div class="tool-tags">
-        <span class="tool-tag">Python</span><span class="tool-tag">Azure TTS</span><span class="tool-tag">FFmpeg</span><span class="tool-tag">FastAPI</span>
-      </div>
-      <span class="tool-cta">GitHub ↗</span>
-    </a>
-
-    <a class="tool-card" href="https://github.com/SulagnaSasmal/docforge-lint" target="_blank" rel="noopener">
-      <span class="tool-icon">🔍</span>
-      <h3 class="tool-name">@docforge/lint</h3>
-      <div class="tool-desc">CLI linter for documentation health. Runs static rules (style, structure, terminology) and an LLM semantic scoring layer across Markdown projects. 103 passing tests across two phases.</div>
-      <div class="tool-tags">
-        <span class="tool-tag">TypeScript</span><span class="tool-tag">Node.js</span><span class="tool-tag">LLM</span><span class="tool-tag">CLI</span>
-      </div>
-      <span class="tool-cta">GitHub ↗</span>
-    </a>
-
-  </div>
-  <a href="https://sulagnasasmal.github.io/ai-doc-tools/" target="_blank" rel="noopener" class="btn btn-primary">Explore all tools at AI Tools Portal ↗</a>
-</section>
 
 <div class="divider-wide"><hr></div>
 
@@ -2009,6 +2207,7 @@ body {
       <a href="https://github.com/SulagnaSasmal" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="https://www.linkedin.com/in/sulagnasasmal/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a href="mailto:sulagna.sasmal@gmail.com">Email</a>
+      <a href="mailto:sulagna.sasmal@gmail.com?subject=Portfolio%20feedback">Feedback</a>
     </div>
     <div class="footer-copy">Documentation Engineer · Information Architect · AI Tools Builder</div>
     <div class="footer-copy" style="margin-top:0.5rem;font-style:italic;">&copy; 2026 Sulagna Sasmal. All rights reserved. Portfolio writing samples use representative and anonymised data; not sourced from or affiliated with any current or former employer.</div>
@@ -2055,6 +2254,7 @@ body {
       <input class="chat-input" id="chat-input" type="text" placeholder="e.g. What tools has she built?" autocomplete="off" maxlength="400" required>
       <button class="chat-send" id="chat-send" type="submit">↑</button>
     </form>
+    <a class="chat-feedback" href="mailto:sulagna.sasmal@gmail.com?subject=Portfolio%20feedback">Send feedback by email</a>
   </div>
   <button class="chat-btn" id="chat-btn" aria-expanded="false" aria-controls="chat-panel">
     <span class="chat-btn-dot"></span>

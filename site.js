@@ -105,7 +105,7 @@ function countUp(el) {
   var msgs   = document.getElementById('chat-messages');
   var send   = document.getElementById('chat-send');
 
-  var CHAT_API = 'https://sulagnasasmal-site.vercel.app/api/chat';
+  var CHAT_API = '/api/chat';
 
   var history = [];
 
@@ -202,4 +202,105 @@ function countUp(el) {
     if (inOl) out.push('</ol>');
     return out.join('');
   }
+})();(function renderSystemScene() {
+  var canvas = document.getElementById('system-canvas');
+  if (!canvas) return;
+  var context = canvas.getContext('2d', { alpha: true });
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var points = [];
+  var width = 0;
+  var height = 0;
+  var ratio = 1;
+  var frame = 0;
+  var lastDraw = 0;
+  var count = 76;
+  var golden = Math.PI * (3 - Math.sqrt(5));
+
+  for (var i = 0; i < count; i++) {
+    var y = 1 - (i / (count - 1)) * 2;
+    var radius = Math.sqrt(1 - y * y);
+    var angle = golden * i;
+    points.push({ x: Math.cos(angle) * radius, y: y, z: Math.sin(angle) * radius, phase: i * 1.73 });
+  }
+
+  function resize() {
+    var box = canvas.getBoundingClientRect();
+    width = box.width;
+    height = box.height;
+    ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    draw(performance.now());
+  }
+
+  function draw(now) {
+    if (document.hidden) return;
+    if (!reducedMotion && now - lastDraw < 32) {
+      frame = requestAnimationFrame(draw);
+      return;
+    }
+    lastDraw = now;
+    context.clearRect(0, 0, width, height);
+    var spin = reducedMotion ? 0.25 : now * 0.00018;
+    var tilt = -0.34;
+    var scale = Math.min(width, height) * 0.38;
+    var projected = points.map(function (point) {
+      var wobble = reducedMotion ? 0 : Math.sin(now * 0.0006 + point.phase) * 0.035;
+      var x = point.x * Math.cos(spin) - point.z * Math.sin(spin);
+      var z = point.x * Math.sin(spin) + point.z * Math.cos(spin);
+      var y = point.y * Math.cos(tilt) - z * Math.sin(tilt);
+      z = point.y * Math.sin(tilt) + z * Math.cos(tilt) + wobble;
+      var perspective = 3.1 / (3.1 - z);
+      return { x: width * 0.52 + x * scale * perspective, y: height * 0.47 + y * scale * perspective, z: z, p: perspective };
+    });
+
+    context.save();
+    context.globalCompositeOperation = 'lighter';
+    for (var j = 0; j < projected.length; j++) {
+      var a = projected[j];
+      [j + 1, j + 5, j + 11].forEach(function (index) {
+        if (index >= projected.length) return;
+        var b = projected[index];
+        var dx = a.x - b.x;
+        var dy = a.y - b.y;
+        var distance = Math.sqrt(dx * dx + dy * dy);
+        if (distance > scale * 0.48) return;
+        var alpha = Math.max(0.035, (1 - distance / (scale * 0.48)) * (0.08 + Math.max(a.z, b.z) * 0.06));
+        context.beginPath();
+        context.moveTo(a.x, a.y);
+        context.lineTo(b.x, b.y);
+        context.strokeStyle = 'rgba(119, 209, 205, ' + alpha + ')';
+        context.lineWidth = 0.7;
+        context.stroke();
+      });
+    }
+
+    projected.forEach(function (point, index) {
+      var front = Math.max(0.12, Math.min(1, (point.z + 1.2) / 2.2));
+      var pulse = reducedMotion ? 0 : (Math.sin(now * 0.001 + points[index].phase) + 1) * 0.5;
+      var r = (0.8 + pulse * 1.15) * front;
+      context.beginPath();
+      context.arc(point.x, point.y, r, 0, Math.PI * 2);
+      context.fillStyle = index % 9 === 0 ? 'rgba(212,255,98,' + (0.35 + front * 0.55) + ')' : 'rgba(133,222,222,' + (0.18 + front * 0.54) + ')';
+      context.fill();
+    });
+    context.restore();
+
+    var glow = context.createRadialGradient(width * 0.52, height * 0.47, 2, width * 0.52, height * 0.47, scale * 0.8);
+    glow.addColorStop(0, 'rgba(161, 126, 240, 0.12)');
+    glow.addColorStop(0.48, 'rgba(86, 213, 205, 0.035)');
+    glow.addColorStop(1, 'rgba(7, 9, 14, 0)');
+    context.fillStyle = glow;
+    context.fillRect(0, 0, width, height);
+    if (!reducedMotion) frame = requestAnimationFrame(draw);
+  }
+
+  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
+  else window.addEventListener('resize', resize, { passive: true });
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && !reducedMotion) frame = requestAnimationFrame(draw);
+  });
+  resize();
+  if (!reducedMotion) frame = requestAnimationFrame(draw);
 })();
