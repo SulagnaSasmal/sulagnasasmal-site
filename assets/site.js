@@ -68,7 +68,8 @@
   var chat = document.getElementById('chat');
   if (!chat) return;
   // The site is served from GitHub Pages and the API from Vercel, so this must stay an absolute URL.
-  var CHAT_API = 'https://sulagnasasmal-site.vercel.app/api/chat';
+  // Vercel previews use their own copy of the API, so changes can be tested before release.
+  var CHAT_API = /\.vercel\.app$/.test(location.hostname) ? '/api/chat' : 'https://sulagnasasmal-site.vercel.app/api/chat';
   var EMAIL = 'sulagna.sasmal@gmail.com';
   var toggle = document.getElementById('chat-toggle');
   var form = document.getElementById('chat-form');
