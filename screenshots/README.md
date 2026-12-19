@@ -9,7 +9,7 @@ The desktop and mobile captures show the homepage before and after the redesign.
 
 Tools section captures: [desktop](after-tools-desktop.png), [mobile](after-tools-mobile.png).
 
-Additional captures: [dark desktop](after-desktop-dark.png), [dark mobile](after-mobile-dark.png), [light desktop](after-desktop-light.png).
+Additional captures: [dark desktop](after-desktop-dark.png), [dark mobile](after-mobile-dark.png), [light desktop](after-desktop-light.png), [light mobile](after-mobile-light.png).
 
 ## Lighthouse
 
