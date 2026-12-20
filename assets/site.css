@@ -124,7 +124,7 @@ p { text-wrap: pretty; }
 
 /* Buttons */
 .btns { display: flex; flex-wrap: wrap; gap: .75rem; }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .6rem 1.35rem; border: 1.5px solid var(--link); border-radius: var(--radius); color: var(--link); font-weight: 650; text-decoration: none; transition: background-color .18s, color .18s, border-color .18s; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .6rem 1.35rem; border: 1.5px solid var(--link); border-radius: var(--radius); background: none; color: var(--link); font-weight: 650; text-decoration: none; transition: background-color .18s, color .18s, border-color .18s; }
 .btn:hover { background: var(--link); color: var(--on-link); }
 .btn-main { background: var(--link); color: var(--on-link); }
 .btn-main:hover { background: var(--link-hover); border-color: var(--link-hover); }
@@ -262,6 +262,7 @@ a.shot:hover img, .project:hover .shot img { transform: scale(1.025); }
 .page-head { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
 .page-head h1 { max-width: 18ch; font-size: clamp(2.3rem, 5vw, 3.75rem); font-weight: 780; line-height: 1.05; letter-spacing: -.032em; }
 .page-head p { max-width: 40rem; margin-top: 1.2rem; font-size: 1.1875rem; color: var(--muted); }
+.page-head .btns { margin-top: 1.75rem; }
 .filters { display: flex; flex-wrap: wrap; gap: .6rem; }
 .filters button { min-height: 44px; padding: .4rem 1.1rem; border: 1.5px solid var(--line); border-radius: var(--radius); background: none; font-weight: 600; }
 .filters button:hover { border-color: var(--link); }
@@ -283,6 +284,9 @@ a.shot:hover img, .project:hover .shot img { transform: scale(1.025); }
 .msg p + p, .msg ul, .msg ol { margin-top: .5rem; }
 .msg ul, .msg ol { padding-left: 1.2rem; list-style: disc; }
 .msg ol { list-style: decimal; }
+.msg .sources { margin-top: .7rem; padding-top: .6rem; border-top: 1px solid var(--line); font-size: .9375rem; }
+.msg .sources p { font-weight: 650; }
+.msg .sources ol { margin-top: .15rem; }
 .chat-ideas { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; }
 .chat-ideas button { min-height: 44px; padding: .4rem 1rem; border: 1.5px solid var(--link); border-radius: 22px; background: none; color: var(--link); font-weight: 600; text-align: left; }
 .chat-ideas button:hover { background: var(--link); color: var(--on-link); }

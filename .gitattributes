@@ -1,0 +1,2 @@
+*.bin binary
+api/_rag/vocab.txt -text

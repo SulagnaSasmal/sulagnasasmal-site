@@ -64,7 +64,7 @@
     });
   }
 
-  // Ask Sulagna chat
+  // Ask Sulagna chat. The answers come from api/chat.js.
   var chat = document.getElementById('chat');
   if (!chat) return;
   // The site is served from GitHub Pages and the API from Vercel, so this must stay an absolute URL.
@@ -103,7 +103,7 @@
     add(text, 'user');
     input.value = '';
     send.disabled = true;
-    var wait = add('Looking that up…', 'bot');
+    var wait = add('Searching her pages…', 'bot');
     var timeout = new AbortController();
     var timer = setTimeout(function () { timeout.abort(); }, 20000);
     fetch(CHAT_API, {
@@ -115,7 +115,7 @@
       return r.json().then(function (data) {
         if (!r.ok || !data.reply) throw new Error('No reply');
         wait.remove();
-        add(data.reply, 'bot');
+        addSources(add(data.reply, 'bot'), data.sources);
         history.push({ role: 'user', content: text }, { role: 'assistant', content: data.reply });
       });
     }).catch(function () {
@@ -134,6 +134,23 @@
   }
 
   // Escapes everything first, then allows bold, links, email addresses, lists and paragraphs.
+  function addSources(msg, sources) {
+    if (!sources || !sources.length) return;
+    var box = document.createElement('div');
+    box.className = 'sources';
+    box.appendChild(document.createElement('p')).textContent = sources.length === 1 ? 'Source' : 'Sources';
+    var list = box.appendChild(document.createElement('ol'));
+    sources.forEach(function (s) {
+      var a = list.appendChild(document.createElement('li')).appendChild(document.createElement('a'));
+      a.href = s.url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = s.title;
+    });
+    msg.appendChild(box);
+    log.scrollTop = log.scrollHeight;
+  }
+
   function format(text) {
     var safe = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
       .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
