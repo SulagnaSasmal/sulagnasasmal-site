@@ -31,11 +31,11 @@
 :root {
   --bg: var(--page); --bg-card: var(--page); --bg-hover: var(--tint); --bg-tag: var(--tint);
   --border: var(--line); --border-dark: var(--muted); --text: var(--ink); --text-2: var(--muted); --text-muted: var(--muted);
-  --accent: var(--link); --accent-dark: var(--brand); --accent-bg: var(--tint);
+  --accent: var(--link); --accent-dark: var(--link-hover); --accent-bg: var(--tint);
   --ease: ease-out; --dur: 180ms;
   --risk-high: #b42318; --risk-medium: #8a4b00; --risk-low: #146c34;
 }
-[data-theme="dark"] { --risk-high: #ff9c93; --risk-medium: #ffcb52; --risk-low: #6fdc94; --accent-dark: var(--link); }
+[data-theme="dark"] { --risk-high: #ff9c93; --risk-medium: #ffcb52; --risk-low: #6fdc94; }
 
 /* ── LAYOUT ── */
 .container {
@@ -286,7 +286,7 @@
 .tool-header p { margin: 0; max-width: 42rem; }
 .tool-header h1 { font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -.03em; }
 .progress { justify-content: flex-start; }
-.btn-primary:hover:not(:disabled) { color: var(--on-brand); }
+.btn-primary:hover:not(:disabled) { color: var(--on-link); }
 [data-theme="dark"] .btn-primary:hover:not(:disabled) { color: var(--page); }
 .btn-secondary:hover { color: var(--ink); }
 .option-card:focus-within { outline: 3px solid var(--link); outline-offset: 2px; }
