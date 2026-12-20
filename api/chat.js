@@ -1,6 +1,6 @@
 // "Ask Sulagna" chat API. Runs on Vercel and needs the GROQ_API_KEY environment variable.
 // For each question it searches Sulagna's public pages, then asks the model to answer from what it found.
-const { search } = require('./_rag/search');
+const { search, coverage } = require('./_rag/search');
 
 // Tried in order. If the first model is retired, busy or down, the second one answers.
 // Groq retires models regularly: check https://console.groq.com/docs/deprecations
@@ -107,18 +107,26 @@ function sourceTitle({ source, kind, title, heading }) {
   return heading && heading !== source ? `${name}: ${heading}` : name;
 }
 
+// The model sometimes adds a source number to a statement that came from the brief. Such a source doesn't
+// support the statement, so drop it when the wording clearly matches the brief and not the passage.
+function supports({ source, title, heading, text }, statement) {
+  return coverage(statement, `${source} ${title} ${heading} ${text}`) >= 0.45 || coverage(statement, BRIEF) < 0.7;
+}
+
 // Keep only the sources that the answer cites, and number them from 1 in the order they appear.
 function citeSources(reply, found) {
   const order = [];
   const text = reply
-    .replace(/[【\[](?:sources?\s*)?(\d+(?:\s*[,，]\s*\d+)*)(?:†[^】\]]*)?[】\]](?!\()/gi, (all, numbers) => numbers.split(/\D+/).map(n => {
+    .replace(/[【\[](?:sources?\s*)?(\d+(?:\s*[,，]\s*\d+)*)(?:†[^】\]]*)?[】\]](?!\()/gi, (all, numbers, offset, whole) => numbers.split(/\D+/).map(n => {
       const source = found[n - 1];
-      if (!source) return '';
+      const statement = whole.slice(0, offset).replace(/(\s*[【\[][^【\[]*\d[】\]])+\s*$/, '').replace(/[.!?\s]+$/, '').split(/[.!?]\s|\n|[】\]]/).pop();
+      if (!source || !supports(source, statement)) return '';
       const page = source.url.split('#')[0];
       if (!order.some(s => s.url.split('#')[0] === page)) order.push(source);
       return `[${order.findIndex(s => s.url.split('#')[0] === page) + 1}]`;
     }).join(''))
-    .replace(/(\[\d+\])\1+/g, '$1');
+    .replace(/(\[\d+\])\1+/g, '$1')
+    .replace(/ +([.,;])/g, '$1');
   return {
     text,
     sources: order.map(s => ({ title: sourceTitle(s), url: s.url }))
