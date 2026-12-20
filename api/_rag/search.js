@@ -72,4 +72,10 @@ function search(question, { limit = 5, perPage = 2, mode = 'both' } = {}) {
   return results;
 }
 
-module.exports = { search, count: passages.length };
+// How much of a statement's wording also appears in a text, from 0 to 1.
+function coverage(statement, text) {
+  const own = new Set(terms(statement)), other = new Set(terms(text));
+  return own.size ? [...own].filter(term => other.has(term)).length / own.size : 0;
+}
+
+module.exports = { search, coverage, count: passages.length };
