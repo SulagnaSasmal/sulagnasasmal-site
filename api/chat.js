@@ -76,6 +76,21 @@ MBA in Human Resources, Wigan and Leigh College, 2004 to 2006. PG Diploma in Mas
 BLOG: https://sulagnasasmal.github.io/blog/
 Topics include docs as interface, how language models use documentation, progressive disclosure and docs-as-code.`;
 
+// Project names and URLs, read from the "- Name: details URL" lines in the prompt.
+const PROJECTS = [...SYSTEM_PROMPT.matchAll(/^- ([^:,\n]+)[:,].*?(https:\/\/\S+)$/gm)].map(m => ({ name: m[1], url: m[2] }));
+
+// The model sometimes names a project without linking it, so add any missing links here.
+function linkProjects(reply) {
+  return PROJECTS.reduce((text, { name, url }) => {
+    if (text.includes(url)) return text;
+    // Odd parts are existing links. Leave those alone.
+    const parts = text.split(/(\[[^\]]+\]\([^)]+\))/);
+    const i = parts.findIndex((part, n) => n % 2 === 0 && part.includes(name));
+    if (i !== -1) parts[i] = parts[i].replace(name, `[${name}](${url})`);
+    return parts.join('');
+  }, reply);
+}
+
 // Only plain user and assistant turns are accepted, so a caller can't add system instructions.
 function cleanHistory(history) {
   if (!Array.isArray(history)) return [];
@@ -139,7 +154,7 @@ module.exports = async function handler(req, res) {
 
   for (const model of MODELS) {
     try {
-      return res.status(200).json({ reply: await askModel(model, messages) });
+      return res.status(200).json({ reply: linkProjects(await askModel(model, messages)) });
     } catch (err) {
       // Details go to the Vercel log only. Visitors never see them.
       console.error(`Chat failed on ${model}:`, err.message);
